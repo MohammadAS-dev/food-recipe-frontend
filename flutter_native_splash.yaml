@@ -1,0 +1,17 @@
+# Splash screen shown while the app starts. Regenerate after changes with:
+#   dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#F0E4DA"
+  image: assets/branding/splash.png
+  color_dark: "#1C1B1F"
+  image_dark: assets/branding/splash.png
+  android_12:
+    image: assets/branding/splash_android12.png
+    icon_background_color: "#F0E4DA"
+    color: "#F0E4DA"
+    image_dark: assets/branding/splash_android12.png
+    icon_background_color_dark: "#F0E4DA"
+    color_dark: "#1C1B1F"
+  web: true
+  ios: true
+  android: true
