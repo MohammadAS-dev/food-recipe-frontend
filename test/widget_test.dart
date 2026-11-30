@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +12,7 @@ import 'package:recipe_finder/services/app_settings.dart';
 import 'package:recipe_finder/services/ingredient_search.dart';
 import 'package:recipe_finder/services/meal_api.dart';
 import 'package:recipe_finder/services/recipe_translation.dart';
+import 'package:recipe_finder/widgets/meal_image.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// The local recipe "service" without the loading delay.
@@ -33,6 +36,13 @@ void main() {
         expect(r.stepsAr.length, r.steps.length,
             reason: '${r.name}: one Arabic step per English step');
         expect(recipeSteps(r.toMeal()), r.steps, reason: r.name);
+      }
+    });
+
+    test('every recipe has a photo in the app', () {
+      for (final r in dummyRecipes) {
+        final asset = MealImage.assetFor(r.summary.thumbnail)!;
+        expect(File(asset).existsSync(), isTrue, reason: '${r.name}: $asset');
       }
     });
 

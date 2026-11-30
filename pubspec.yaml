@@ -63,6 +63,10 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # One photo per sample recipe, named by recipe id (see PHOTO_CREDITS.md).
+  assets:
+    - assets/images/recipes/
+
 
   # To add assets to your application, add an assets section, like this:
   # assets:

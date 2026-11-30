@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 
 import '../data/dummy_recipes.dart';
 
-/// A recipe's picture. This front-end-only version has no photos from the
-/// internet: each sample recipe has its own icon on a colored background.
+/// A recipe's picture. This front-end-only version has no internet: each
+/// sample recipe has a photo stored in the app at
+/// `assets/images/recipes/<id>.jpg` (credits in PHOTO_CREDITS.md). If a photo
+/// is missing, the recipe's icon on a colored background is shown instead.
 class MealImage extends StatelessWidget {
   const MealImage(this.url, {super.key, this.width, this.height});
 
@@ -14,8 +16,29 @@ class MealImage extends StatelessWidget {
   final double? width;
   final double? height;
 
+  /// The photo asset for a `local:<id>` picture.
+  static String? assetFor(String url) => url.startsWith('local:')
+      ? 'assets/images/recipes/${url.substring('local:'.length)}.jpg'
+      : null;
+
   @override
   Widget build(BuildContext context) {
+    final asset = assetFor(url);
+    if (asset == null) return _iconPicture(context);
+    return Image.asset(
+      asset,
+      width: width,
+      height: height,
+      fit: BoxFit.cover,
+      // decode small pictures at about the size they are shown
+      cacheWidth: width == null
+          ? null
+          : (width! * MediaQuery.devicePixelRatioOf(context)).round(),
+      errorBuilder: (context, _, _) => _iconPicture(context),
+    );
+  }
+
+  Widget _iconPicture(BuildContext context) {
     final recipe = url.startsWith('local:')
         ? dummyRecipeById(url.substring('local:'.length))
         : null;
